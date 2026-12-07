@@ -1,0 +1,19 @@
+services:
+  api:
+    build: .
+    image: applytrack-api
+    container_name: applytrack-api
+    ports:
+      - "8080:8080"
+    environment:
+      # Development so the container picks up appsettings.Development.json, which holds the
+      # local-only JWT key. For a real deployment set ASPNETCORE_ENVIRONMENT=Production and
+      # provide Jwt__Key and ConnectionStrings__Default yourself.
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Default: "Data Source=/data/applytrack.db"
+    volumes:
+      - applytrack-data:/data
+    restart: unless-stopped
+
+volumes:
+  applytrack-data:
